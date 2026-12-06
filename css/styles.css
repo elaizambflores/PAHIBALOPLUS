@@ -578,3 +578,196 @@ body.has-sidebar .memo,body.has-sidebar .post{scroll-margin-top:1.5rem}
 @media (prefers-reduced-transparency:reduce){
   body.has-sidebar .topbar::before{background:var(--glass-strong);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* =====================================================================
+   LOG IN PAGE  (presentation only)
+   Every rule is scoped to the login and sign up pages
+   (data-page="login" / "signup"), so the signed-in app is not affected. No markup, IDs, form
+   attributes or auth.js behavior are touched.
+   Palette: #237227 deep green, #519A66 accent green, #FFAA00 amber,
+   #FFD780 soft gold (the brief wrote #FFD78; --cream was already #FFD780).
+   ===================================================================== */
+body:is([data-page=login],[data-page=signup]){
+  --lg-ease:cubic-bezier(.22,1,.36,1);
+  --lg-card:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.52));
+  --lg-edge:rgba(255,255,255,.9);
+  --lg-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 30px 60px -18px rgba(20,60,30,.36),0 2px 6px rgba(20,60,30,.08);
+  --lg-field:rgba(255,255,255,.74);
+  --lg-field-focus:#fff;
+  --lg-border:rgba(28,74,36,.24);
+  --lg-orb-a:rgba(81,154,102,.46);
+  --lg-orb-b:rgba(255,170,0,.34);
+}
+:root[data-theme=dark] body:is([data-page=login],[data-page=signup]){
+  --lg-card:linear-gradient(160deg,rgba(28,50,35,.80),rgba(12,24,16,.60));
+  --lg-edge:rgba(200,255,210,.16);
+  --lg-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 64px -16px rgba(0,0,0,.75);
+  --lg-field:rgba(5,12,8,.55);
+  --lg-field-focus:rgba(5,12,8,.82);
+  --lg-border:rgba(180,230,190,.26);
+  --lg-orb-a:rgba(81,154,102,.30);
+  --lg-orb-b:rgba(255,170,0,.20);
+}
+
+/* ---- 1. Remove the Lost & Found map, buildings and pins ---- */
+body:is([data-page=login],[data-page=signup]) .map-panel,
+body:is([data-page=login],[data-page=signup]) .bldg,
+body:is([data-page=login],[data-page=signup]) .pin{display:none!important}
+
+/* ---- 2. Clean, centered stage with soft drifting color ---- */
+body:is([data-page=login],[data-page=signup]) .auth-shell{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:100vh;min-height:100dvh;
+  display:grid;grid-template-columns:1fr;place-items:center;padding:1.5rem}
+body:is([data-page=login],[data-page=signup]) .auth-shell::before,
+body:is([data-page=login],[data-page=signup]) .auth-shell::after{
+  content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform}
+body:is([data-page=login],[data-page=signup]) .auth-shell::before{
+  width:40rem;height:40rem;left:-12rem;top:-14rem;
+  background:radial-gradient(circle,var(--lg-orb-a),transparent 68%);
+  animation:login-drift 24s ease-in-out infinite alternate}
+body:is([data-page=login],[data-page=signup]) .auth-shell::after{
+  width:36rem;height:36rem;right:-10rem;bottom:-14rem;
+  background:radial-gradient(circle,var(--lg-orb-b),transparent 66%);
+  animation:login-drift 28s ease-in-out -9s infinite alternate-reverse}
+@keyframes login-drift{to{transform:translate3d(3.5rem,2.5rem,0) scale(1.1)}}
+
+/* ---- 3. The glass card ---- */
+body:is([data-page=login],[data-page=signup]) .auth-card{
+  position:relative;z-index:1;width:100%;max-width:27rem;margin:0;padding:2.25rem 2rem 2rem;
+  background:var(--lg-card);border:1px solid var(--lg-edge);border-radius:28px;box-shadow:var(--lg-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  text-align:center;animation:login-rise .6s var(--lg-ease) both}
+/* hairline gradient border: gold highlight top-left, green bottom-right */
+body:is([data-page=login],[data-page=signup]) .auth-card::before{
+  content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,215,128,.95),rgba(255,255,255,0) 42%,rgba(81,154,102,.55));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+:root[data-theme=dark] body:is([data-page=login],[data-page=signup]) .auth-card::before{
+  background:linear-gradient(135deg,rgba(255,215,128,.55),rgba(255,255,255,0) 42%,rgba(81,154,102,.6))}
+body:is([data-page=login],[data-page=signup]) .auth-card form{text-align:left}
+
+/* ---- 4. Pahibalo+ branding ---- */
+body:is([data-page=login],[data-page=signup]) .auth-card .brand{
+  display:flex;align-items:center;justify-content:center;gap:0;margin:0 0 1.35rem;
+  font:800 2.1rem/1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+body:is([data-page=login],[data-page=signup]) .auth-card .brand::before{
+  content:"P";flex:none;display:grid;place-items:center;width:3rem;height:3rem;margin-right:.8rem;border-radius:15px;
+  font:800 1.65rem/1 var(--display);color:#fff;
+  background:radial-gradient(circle at 80% 20%,var(--amber) 0 .27rem,transparent .3rem),linear-gradient(135deg,#237227,#2E8A33);
+  box-shadow:0 12px 24px -8px rgba(35,114,39,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+body:is([data-page=login],[data-page=signup]) .auth-card .brand span{color:var(--leaf)}
+body:is([data-page=login],[data-page=signup]) .auth-card h1{margin:0 0 .35rem;font-size:1.7rem}
+body:is([data-page=login],[data-page=signup]) .auth-card .lead{margin:0 auto 1.1rem;color:var(--muted)}
+body:is([data-page=login],[data-page=signup]) .auth-card .alt{text-align:center}
+
+/* ---- 5. Fields ---- */
+body:is([data-page=login],[data-page=signup]) label{margin:1.05rem 0 .35rem;font-size:.92rem;color:var(--ink)}
+body:is([data-page=login],[data-page=signup]) input{
+  padding:.82rem 1rem;color:var(--ink);background:var(--lg-field);
+  border:1.5px solid var(--lg-border);border-radius:13px;
+  transition:border-color .2s,background-color .2s,box-shadow .28s var(--lg-ease),transform .2s var(--lg-ease)}
+body:is([data-page=login],[data-page=signup]) input::placeholder{color:var(--muted);opacity:.8}
+body:is([data-page=login],[data-page=signup]) input:hover{border-color:var(--leaf)}
+body:is([data-page=login],[data-page=signup]) input:focus{
+  background:var(--lg-field-focus);border-color:var(--green);outline:none;transform:translateY(-1px);
+  box-shadow:0 0 0 4px rgba(81,154,102,.32),0 10px 20px -12px rgba(35,114,39,.55)}
+:root[data-theme=dark] body:is([data-page=login],[data-page=signup]) input:focus{border-color:var(--leaf)}
+body:is([data-page=login],[data-page=signup]) input:-webkit-autofill{
+  -webkit-text-fill-color:var(--ink);box-shadow:0 0 0 100px var(--lg-field-focus) inset;transition:background-color 9999s}
+
+/* ---- 6. Buttons and links ---- */
+body:is([data-page=login],[data-page=signup]) .btn:not(.ghost){
+  position:relative;overflow:hidden;margin-top:1.5rem;padding:.9rem 1.15rem;border-radius:13px;
+  font-weight:700;letter-spacing:.01em;color:#fff;
+  background:linear-gradient(135deg,#237227,#2C8531);
+  box-shadow:0 12px 24px -10px rgba(35,114,39,.7),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .2s var(--lg-ease),box-shadow .28s var(--lg-ease),filter .2s}
+body:is([data-page=login],[data-page=signup]) .btn:not(.ghost):hover{
+  transform:translateY(-2px);filter:brightness(1.07);
+  box-shadow:0 16px 28px -10px rgba(35,114,39,.78),inset 0 1px 0 rgba(255,255,255,.3)}
+body:is([data-page=login],[data-page=signup]) .btn:not(.ghost):active{transform:translateY(0) scale(.985)}
+body:is([data-page=login],[data-page=signup]) .btn:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+/* "Please wait…" state: a light sweep so the button visibly works */
+body:is([data-page=login],[data-page=signup]) .btn:disabled::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,215,128,.45) 50%,transparent 70%);
+  transform:translateX(-100%);animation:login-sweep 1.2s linear infinite}
+@keyframes login-sweep{to{transform:translateX(100%)}}
+
+body:is([data-page=login],[data-page=signup]) .auth-card a:not(.brand):not(.btn),
+body:is([data-page=login],[data-page=signup]) .link-btn{
+  font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;
+  transition:color .2s,text-decoration-thickness .2s}
+body:is([data-page=login],[data-page=signup]) .auth-card a:not(.brand):not(.btn):hover,
+body:is([data-page=login],[data-page=signup]) .link-btn:hover{color:var(--green-dark);text-decoration-thickness:2px}
+:root[data-theme=dark] body:is([data-page=login],[data-page=signup]) .auth-card a:not(.brand):not(.btn):hover,
+:root[data-theme=dark] body:is([data-page=login],[data-page=signup]) .link-btn:hover{color:var(--cream)}
+
+/* "Resend verification" appears after a failed login: amber call-out */
+body:is([data-page=login],[data-page=signup]) #resend{
+  padding:.4rem .9rem;border-radius:999px;text-decoration:none;color:var(--on-light);
+  background:rgba(255,170,0,.2);border:1px solid rgba(255,170,0,.65);
+  transition:background-color .2s,transform .2s var(--lg-ease)}
+body:is([data-page=login],[data-page=signup]) #resend:hover{background:rgba(255,170,0,.34);color:var(--on-light);transform:translateY(-1px)}
+:root[data-theme=dark] body:is([data-page=login],[data-page=signup]) #resend{color:var(--cream)}
+:root[data-theme=dark] body:is([data-page=login],[data-page=signup]) #resend:hover{color:#fff}
+body:is([data-page=login],[data-page=signup]) #resend:not([hidden]){animation:login-fade .4s var(--lg-ease) both}
+body:is([data-page=login],[data-page=signup]) #resend[hidden]{display:none}
+
+/* ---- 7. "Forgot password" pop-up ---- */
+body:is([data-page=login],[data-page=signup]) dialog{
+  border:1px solid var(--lg-edge);border-radius:26px;padding:1.6rem;color:var(--ink);
+  background:var(--lg-card);box-shadow:var(--lg-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+body:is([data-page=login],[data-page=signup]) dialog[open]{animation:login-rise .35s var(--lg-ease) both}
+body:is([data-page=login],[data-page=signup]) dialog[open]::backdrop{animation:login-fade-bg .3s ease both}
+@keyframes login-fade-bg{from{opacity:0}}
+
+/* ---- 8. Entrance: card rises, then its pieces fade in one by one ---- */
+@keyframes login-rise{from{opacity:0;transform:translate3d(0,18px,0) scale(.98)}}
+@keyframes login-fade{from{opacity:0;transform:translate3d(0,8px,0)}}
+body:is([data-page=login],[data-page=signup]) .auth-card > *{animation:login-fade .5s var(--lg-ease) both}
+body:is([data-page=login],[data-page=signup]) .auth-card > :nth-child(1){animation-delay:.04s}
+body:is([data-page=login],[data-page=signup]) .auth-card > :nth-child(2){animation-delay:.08s}
+body:is([data-page=login],[data-page=signup]) .auth-card > :nth-child(3){animation-delay:.12s}
+body:is([data-page=login],[data-page=signup]) .auth-card > :nth-child(4){animation-delay:.16s}
+body:is([data-page=login],[data-page=signup]) .auth-card > :nth-child(5){animation-delay:.2s}
+body:is([data-page=login],[data-page=signup]) .auth-card > :nth-child(n+6){animation-delay:.24s}
+
+
+/* ---- 9. Sign up extras: selects, textareas, checkboxes, hints, messages ---- */
+body:is([data-page=login],[data-page=signup]) select,
+body:is([data-page=login],[data-page=signup]) textarea{
+  width:100%;padding:.82rem 1rem;color:var(--ink);background:var(--lg-field);
+  border:1.5px solid var(--lg-border);border-radius:13px;
+  transition:border-color .2s,background-color .2s,box-shadow .28s var(--lg-ease)}
+body:is([data-page=login],[data-page=signup]) select:hover,
+body:is([data-page=login],[data-page=signup]) textarea:hover{border-color:var(--leaf)}
+body:is([data-page=login],[data-page=signup]) select:focus,
+body:is([data-page=login],[data-page=signup]) textarea:focus{
+  background:var(--lg-field-focus);border-color:var(--green);outline:none;
+  box-shadow:0 0 0 4px rgba(81,154,102,.32),0 10px 20px -12px rgba(35,114,39,.55)}
+body:is([data-page=login],[data-page=signup]) input[type=checkbox],
+body:is([data-page=login],[data-page=signup]) input[type=radio]{
+  width:auto;padding:0;transform:none;accent-color:var(--green)}
+body:is([data-page=login],[data-page=signup]) .hint,
+body:is([data-page=login],[data-page=signup]) small{color:var(--muted)}
+
+@media (max-width:760px){
+  body:is([data-page=login],[data-page=signup]) .auth-shell{padding:1rem}
+  body:is([data-page=login],[data-page=signup]) .auth-card{padding:1.75rem 1.25rem 1.5rem;border-radius:24px}
+  body:is([data-page=login],[data-page=signup]) .auth-card .brand{font-size:1.85rem}
+}
+@media (forced-colors:active){
+  body:is([data-page=login],[data-page=signup]) input:focus{outline:2px solid Highlight}
+}
+/* Solid surfaces where blur is unsupported or the user asks for less transparency */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  body:is([data-page=login],[data-page=signup]) .auth-card,body:is([data-page=login],[data-page=signup]) dialog{background:var(--glass-strong)}
+}
+@media (prefers-reduced-transparency:reduce){
+  body:is([data-page=login],[data-page=signup]) .auth-card,body:is([data-page=login],[data-page=signup]) dialog{
+    background:var(--glass-strong);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
