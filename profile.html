@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile · Pahibalo+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="app" hidden>
+  <header class="topbar">
+    <a class="brand" href="index.html">Pahibalo<span>+</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="lost-found.html">Lost &amp; Found</a>
+      <a href="memos.html">Memoranda</a>
+      <a href="corner.html">Anonymous Corner</a>
+      <a href="admin.html" class="admin-only">Admin</a>
+    </nav>
+    <div class="who"></div>
+  </header>
+
+  <main class="page">
+    <h1>Your profile</h1>
+
+    <h2 class="section-gap">Account information</h2>
+    <div id="acct" class="post"></div>
+
+    <h2 class="section-gap">History</h2>
+    <div class="chips" role="group" aria-label="Filter your history">
+      <button type="button" class="chip" data-h="all" aria-pressed="true">All history</button>
+      <button type="button" class="chip" data-h="lf" aria-pressed="false">Lost &amp; Found</button>
+      <button type="button" class="chip" data-h="memo" aria-pressed="false">Memoranda</button>
+      <button type="button" class="chip" data-h="corner" aria-pressed="false">Anonymous Corner</button>
+    </div>
+    <div id="hist" class="posts"></div>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

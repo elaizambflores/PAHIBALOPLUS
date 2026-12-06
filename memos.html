@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memoranda · Pahibalo+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="app" hidden>
+  <header class="topbar">
+    <a class="brand" href="index.html">Pahibalo<span>+</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="lost-found.html">Lost &amp; Found</a>
+      <a href="memos.html" aria-current="page">Memoranda</a>
+      <a href="corner.html">Anonymous Corner</a>
+      <a href="admin.html" class="admin-only">Admin</a>
+    </nav>
+    <div class="who"><span data-user-name></span> <button class="link-btn" data-logout type="button">Log out</button></div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div><h1>Official Memoranda</h1><p class="lead">Announcements published by school administrators.</p></div>
+      <button id="open-memo" class="btn inline staff-only" type="button">Publish a memo</button>
+    </div>
+
+    <div class="filters">
+      <input id="f-q" type="search" placeholder="Search memos or reference no." aria-label="Search memos">
+      <select id="f-cat" aria-label="Category"></select>
+      <select id="f-prog" aria-label="Program"></select>
+      <select id="f-ay" aria-label="Academic year"></select>
+      <label class="check"><input id="f-arch" type="checkbox"> Show archive</label>
+    </div>
+
+    <div id="memo-list" class="memo-list"></div>
+  </main>
+
+  <dialog id="memo-dialog">
+    <form id="memo-form" novalidate>
+      <h2>Publish a memo</h2>
+      <div id="memo-msg" class="message error" role="alert" hidden></div>
+      <label for="m-ref">Reference no.</label><input id="m-ref" required>
+      <p class="meta">The date and time are added automatically when you publish.</p>
+      <label for="m-title">Title</label><input id="m-title" maxlength="120" required>
+      <div class="row2">
+        <div><label for="m-cat">Category</label><select id="m-cat"></select></div>
+        <div><label for="m-ay">Academic year</label><select id="m-ay"></select></div>
+      </div>
+      <label for="m-prog">Intended for (program)</label><select id="m-prog"></select>
+      <label for="m-body">Message</label><textarea id="m-body" rows="6" required></textarea>
+      <label for="m-photo">Attachments (photos only, up to 20, optional)</label><input id="m-photo" type="file" accept="image/*" multiple>
+      <p class="meta" id="m-photo-note"></p>
+      <div class="actions">
+        <button class="btn" type="submit">Publish</button>
+        <button class="btn ghost" type="button" id="cancel-memo">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/memos.js"></script>
+</body>
+</html>

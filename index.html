@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Pahibalo+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="app" hidden>
+  <header class="topbar">
+    <a class="brand" href="index.html">Pahibalo<span>+</span></a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="lost-found.html">Lost &amp; Found</a>
+      <a href="memos.html">Memoranda</a>
+      <a href="corner.html">Anonymous Corner</a>
+      <a href="admin.html" class="admin-only">Admin</a>
+    </nav>
+    <div class="who"><span data-user-name></span> <button class="link-btn" data-logout type="button">Log out</button></div>
+  </header>
+  <main class="page">
+    <h1>Hi, <span data-user-name></span></h1>
+    <p class="lead">What’s new on campus: memos, lost and found items, and the Anonymous Corner.</p>
+    <div id="feed" class="posts"><p class="empty">Loading…</p></div>
+    <p><button id="more" class="btn ghost" type="button" hidden>Show more</button></p>
+  </main>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/feed.js"></script>
+</body>
+</html>

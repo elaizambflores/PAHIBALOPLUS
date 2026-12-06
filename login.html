@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · Pahibalo+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="login" class="auth">
+  <main class="auth-shell">
+    <aside class="map-panel" aria-hidden="true">
+      <div class="bldg b1"><span>Library</span></div>
+      <div class="bldg b2"><span>Gym</span></div>
+      <div class="bldg b3"><span>Admin</span></div>
+      <div class="pin p1"><i></i><span>Found: ID card</span></div>
+      <div class="pin p2 lost"><i></i><span>Lost: umbrella</span></div>
+      <div class="pin p3"><i></i><span>Found: keys</span></div>
+    </aside>
+    <section class="auth-card">
+      <p class="brand">Pahibalo<span>+</span></p>
+      <h1>Log in</h1>
+      <p class="lead">Use your school email to see memos, lost items, and the Anonymous Corner.</p>
+      <div id="message" class="message" role="alert" hidden></div>
+      <form id="login-form" novalidate>
+        <label for="email">School email</label>
+        <input id="email" type="email" autocomplete="email" placeholder="active working email" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <label class="check" style="margin-top:.8rem"><input id="show-pw" type="checkbox"> Show password</label>
+        <button class="btn" type="submit">Log in</button>
+      </form>
+      <button id="resend" class="link-btn" type="button" hidden>Resend verification email</button>
+      <p class="alt"><a id="forgot" href="#">Forgot password?</a></p>
+      <p class="alt">New here? <a href="signup.html">Create an account</a></p>
+    </section>
+  </main>
+  <dialog id="forgot-dialog">
+    <form id="forgot-form" novalidate>
+      <h2>Reset your password</h2>
+      <p class="lead">Enter your school email and we’ll send you a link to choose a new password.</p>
+      <label for="fp-email">School email</label>
+      <input id="fp-email" type="email" autocomplete="email" placeholder="active working email" required>
+      <div class="actions">
+        <button class="btn" type="submit">Send reset link</button>
+        <button class="btn ghost" type="button" id="fp-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="js/auth.js"></script>
+  <script>
+    document.getElementById("show-pw").addEventListener("change", (e) => {
+      document.getElementById("password").type = e.target.checked ? "text" : "password";
+    });
+  </script>
+</body>
+</html>

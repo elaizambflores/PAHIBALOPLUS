@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Pahibalo+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="app" hidden>
+  <header class="topbar">
+    <a class="brand" href="index.html">Pahibalo<span>+</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="lost-found.html">Lost &amp; Found</a>
+      <a href="memos.html">Memoranda</a>
+      <a href="corner.html">Anonymous Corner</a>
+      <a href="admin.html" class="admin-only">Admin</a>
+    </nav>
+    <div class="who"></div>
+  </header>
+
+  <main class="page">
+    <h1>Settings</h1>
+
+    <h2 class="section-gap">Appearance</h2>
+    <div class="post">
+      <label class="check switch"><input id="dark" type="checkbox"> Dark mode</label>
+      <p class="meta">Saved on this device only.</p>
+    </div>
+
+    <h2 class="section-gap">Password</h2>
+    <div class="post">
+      <p>Change your password with a confirmation link sent to your email.</p>
+      <button id="open-pw" class="btn inline" type="button">Change password</button>
+    </div>
+  </main>
+
+  <dialog id="pw-dialog">
+    <h2>Change your password</h2>
+    <ol class="steps">
+      <li>Confirm it’s you with your current password.</li>
+      <li>We email a confirmation link to <strong id="pw-email"></strong>.</li>
+      <li>Open the link and choose your new password. Nothing changes until you do.</li>
+    </ol>
+    <form id="pw-form" novalidate>
+      <label for="cur">Current password</label>
+      <input id="cur" type="password" autocomplete="current-password" required>
+      <label class="check" style="margin-top:.8rem"><input id="show-pw" type="checkbox"> Show password</label>
+      <div class="actions">
+        <button class="btn" type="submit">Send confirmation email</button>
+        <button class="btn ghost" type="button" id="pw-cancel">Cancel</button>
+      </div>
+    </form>
+    <div id="pw-done" hidden>
+      <p class="message success">Confirmation email sent. Open it and follow the link to set your new password. It may take a minute, and check your spam folder too.</p>
+      <div class="actions"><button class="btn" type="button" id="pw-close">Close</button></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/settings.js"></script>
+</body>
+</html>

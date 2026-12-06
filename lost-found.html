@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lost &amp; Found · Pahibalo+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="app" hidden>
+  <header class="topbar">
+    <a class="brand" href="index.html">Pahibalo<span>+</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="lost-found.html" aria-current="page">Lost &amp; Found</a>
+      <a href="memos.html">Memoranda</a>
+      <a href="corner.html">Anonymous Corner</a>
+      <a href="admin.html" class="admin-only">Admin</a>
+    </nav>
+    <div class="who"><span data-user-name></span> <button class="link-btn" data-logout type="button">Log out</button></div>
+  </header>
+
+  <main class="page wide">
+    <div class="page-head">
+      <div><h1>Lost &amp; Found</h1><p class="lead">Find your item on the campus map, or report one you lost or found.</p></div>
+      <button id="open-post" class="btn inline" type="button">Report an item</button>
+    </div>
+
+    <div class="filters">
+      <input id="f-q" type="search" placeholder="Search reports" aria-label="Search reports">
+      <select id="f-type" aria-label="Lost or found"><option value="">Lost and found</option><option value="lost">Lost</option><option value="found">Found</option></select>
+      <select id="f-cat" aria-label="Category"></select>
+      <select id="f-bldg" aria-label="Building"></select>
+      <select id="f-floor" aria-label="Floor" hidden></select>
+      <label class="check"><input id="f-done" type="checkbox"> Show claimed and returned</label>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" data-view="map" aria-selected="true">Map</button>
+      <button role="tab" data-view="list" aria-selected="false">List</button>
+      <button role="tab" data-view="hot" aria-selected="false">Hotspots</button>
+    </div>
+
+    <div class="lf-grid">
+      <div>
+        <section id="view-map"><div id="map" class="campus-map"></div>
+          <p class="legend"><span class="dot lost"></span> Lost <span class="dot found"></span> Found <span class="dot done"></span> Claimed or returned</p></section>
+        <section id="view-list" hidden><div id="list" class="cards"></div></section>
+        <section id="view-hot" hidden><div id="hot" class="campus-map"></div><ol id="hot-list" class="hot-list"></ol></section>
+      </div>
+      <aside id="detail" class="detail" aria-live="polite"><p class="empty">Select a marker or report to see details.</p></aside>
+    </div>
+  </main>
+
+  <dialog id="post-dialog">
+    <form id="post-form" novalidate>
+      <h2>Report an item</h2>
+      <div id="post-msg" class="message error" role="alert" hidden></div>
+      <fieldset class="seg"><legend>What happened?</legend>
+        <label><input type="radio" name="type" value="lost" checked> I lost something</label>
+        <label><input type="radio" name="type" value="found"> I found something</label>
+      </fieldset>
+      <label for="p-title">Item</label><input id="p-title" maxlength="80" placeholder="Black umbrella" required>
+      <label for="p-desc">Description</label><textarea id="p-desc" rows="3" maxlength="500" placeholder="Color, brand, marks, anything that helps identify it"></textarea>
+      <div class="row2">
+        <div><label for="p-cat">Category</label><select id="p-cat"></select></div>
+        <div><label for="p-date">Date</label><input id="p-date" type="date" required></div>
+      </div>
+      <label for="p-bldg">Building</label><select id="p-bldg"></select>
+      <div hidden><select id="p-floor"></select><select id="p-room"></select></div>
+      <label>Pin the exact spot (click the map)</label>
+      <div id="pick" class="campus-map small"></div>
+      <label for="p-photo">Photo (optional)</label><input id="p-photo" type="file" accept="image/*">
+      <div class="actions">
+        <button class="btn" type="submit">Post report</button>
+        <button class="btn ghost" type="button" id="cancel-post">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/lost-found.js"></script>
+</body>
+</html>

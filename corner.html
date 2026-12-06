@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anonymous Corner · Pahibalo+</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="app" hidden>
+  <header class="topbar">
+    <a class="brand" href="index.html">Pahibalo<span>+</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="lost-found.html">Lost &amp; Found</a>
+      <a href="memos.html">Memoranda</a>
+      <a href="corner.html" aria-current="page">Anonymous Corner</a>
+      <a href="admin.html" class="admin-only">Admin</a>
+    </nav>
+    <div class="who"><span data-user-name></span> <button class="link-btn" data-logout type="button">Log out</button></div>
+  </header>
+
+  <main class="page">
+    <h1>Anonymous Corner</h1>
+    <p class="lead">Ask a question, make a suggestion, or share a thought. Other students never see your name. An administrator reviews every post before it goes public.</p>
+
+    <form id="compose" class="compose" novalidate>
+      <div id="c-msg" class="message" role="status" hidden></div>
+      <label for="c-text">Your post</label>
+      <textarea id="c-text" rows="3" maxlength="500" placeholder="What’s on your mind?"></textarea>
+      <div class="actions">
+        <select id="c-kind" aria-label="Type of post">
+          <option value="question">Question</option><option value="suggestion">Suggestion</option><option value="thought">Thought</option>
+        </select>
+        <button class="btn" type="submit">Submit for review</button>
+      </div>
+    </form>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" data-view="feed" aria-selected="true">Feed</button>
+      <button role="tab" data-view="mine" aria-selected="false">My submissions</button>
+      <button role="tab" data-view="queue" aria-selected="false" class="admin-only">Review queue</button>
+      <button role="tab" data-view="reports" aria-selected="false" class="admin-only">Reported</button>
+    </div>
+
+    <section id="view-feed">
+      <div class="chips" role="group" aria-label="Show only one type of post">
+        <button type="button" class="chip" data-k="" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-k="question" aria-pressed="false">Questions</button>
+        <button type="button" class="chip" data-k="suggestion" aria-pressed="false">Suggestions</button>
+        <button type="button" class="chip" data-k="thought" aria-pressed="false">Thoughts</button>
+      </div>
+      <div id="feed" class="posts"></div>
+    </section>
+    <section id="view-mine" hidden><div id="mine" class="posts"></div></section>
+    <section id="view-queue" hidden><div id="queue" class="posts"></div></section>
+    <section id="view-reports" hidden><div id="reports" class="posts"></div></section>
+  </main>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/corner.js"></script>
+</body>
+</html>
